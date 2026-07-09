@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 224 53% 5%;
+    --foreground: 213 40% 93%;
+    --card: 224 47% 8%;
+    --card-foreground: 213 40% 93%;
+    --popover: 224 47% 8%;
+    --popover-foreground: 213 40% 93%;
+    --primary: 213 100% 55%;
+    --primary-foreground: 224 53% 5%;
+    --secondary: 224 42% 13%;
+    --secondary-foreground: 213 40% 93%;
+    --muted: 224 42% 13%;
+    --muted-foreground: 218 25% 52%;
+    --accent: 213 100% 55%;
+    --accent-foreground: 224 53% 5%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 224 33% 15%;
+    --input: 224 33% 15%;
+    --ring: 213 100% 55%;
+    --chart-1: 217 91% 60%;
+    --chart-2: 180 60% 50%;
+    --chart-3: 280 65% 60%;
+    --chart-4: 45 90% 60%;
+    --chart-5: 340 75% 55%;
+    --radius: 0.75rem;
+    --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --sidebar-background: 222 44% 10%;
+    --sidebar-foreground: 213 31% 91%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 222 47% 7%;
+    --sidebar-accent: 222 40% 16%;
+    --sidebar-accent-foreground: 213 31% 91%;
+    --sidebar-border: 222 30% 18%;
+    --sidebar-ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(222 44% 10%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(222 30% 25%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(217 91% 60%);
+}

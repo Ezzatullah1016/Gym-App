@@ -1,0 +1,24 @@
+{
+  "name": "WeeklyGoal",
+  "type": "object",
+  "properties": {
+    "target_minutes": {
+      "type": "number",
+      "description": "Weekly target in minutes"
+    },
+    "target_sessions": {
+      "type": "number",
+      "description": "Weekly target number of sessions"
+    },
+    "week_start": {
+      "type": "string",
+      "format": "date",
+      "description": "Start date of the week (Monday)"
+    }
+  },
+  "required": [
+    "target_minutes",
+    "target_sessions",
+    "week_start"
+  ]
+}

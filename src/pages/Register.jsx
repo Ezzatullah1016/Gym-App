@@ -1,0 +1,105 @@
+import React, { useState } from "react";
+import { base44 } from "@/api/base44Client";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Dumbbell } from "lucide-react";
+
+export default function Register() {
+  const [step, setStep] = useState("register");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [otp, setOtp] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    setError("");
+    if (password !== confirm) { setError("Passwords don't match"); return; }
+    setLoading(true);
+    try {
+      await base44.auth.register({ email, password });
+      setStep("otp");
+    } catch (err) {
+      setError(err.message || "Registration failed");
+    } finally { setLoading(false); }
+  };
+
+  const handleOtp = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const { access_token } = await base44.auth.verifyOtp({ email, otpCode: otp });
+      base44.auth.setToken(access_token);
+      window.location.href = "/";
+    } catch (err) {
+      setError(err.message || "Invalid code");
+    } finally { setLoading(false); }
+  };
+
+  const handleResend = async () => {
+    try { await base44.auth.resendOtp(email); } catch {}
+  };
+
+  const handleGoogle = () => {
+    base44.auth.loginWithProvider("google", "/");
+  };
+
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="w-full max-w-sm space-y-6">
+        <div className="text-center">
+          <div className="w-14 h-14 rounded-2xl bg-primary/15 flex items-center justify-center mx-auto mb-4">
+            <Dumbbell size={28} className="text-primary" />
+          </div>
+          <h1 className="text-2xl font-bold text-foreground">{step === "otp" ? "Verify Email" : "Create Account"}</h1>
+          <p className="text-sm text-muted-foreground mt-1">{step === "otp" ? `Enter the code sent to ${email}` : "Start tracking your fitness"}</p>
+        </div>
+
+        {step === "register" ? (
+          <>
+            <form onSubmit={handleRegister} className="space-y-4">
+              {error && <p className="text-sm text-destructive text-center bg-destructive/10 rounded-lg py-2">{error}</p>}
+              <div>
+                <Label className="text-xs text-muted-foreground">Email</Label>
+                <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="bg-secondary/50 border-border/50 h-11 mt-1" required />
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Password</Label>
+                <Input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="bg-secondary/50 border-border/50 h-11 mt-1" required />
+              </div>
+              <div>
+                <Label className="text-xs text-muted-foreground">Confirm Password</Label>
+                <Input type="password" value={confirm} onChange={(e) => setConfirm(e.target.value)} className="bg-secondary/50 border-border/50 h-11 mt-1" required />
+              </div>
+              <Button type="submit" disabled={loading} className="w-full h-11 font-semibold">{loading ? "Creating…" : "Create Account"}</Button>
+            </form>
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-border/50" /></div>
+              <div className="relative flex justify-center text-xs"><span className="bg-background px-2 text-muted-foreground">or</span></div>
+            </div>
+            <Button variant="outline" onClick={handleGoogle} className="w-full h-11 text-sm font-medium">
+              <svg className="w-4 h-4 mr-2" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              Continue with Google
+            </Button>
+            <p className="text-xs text-muted-foreground text-center">Already have an account? <Link to="/login" className="text-primary hover:underline">Sign in</Link></p>
+          </>
+        ) : (
+          <form onSubmit={handleOtp} className="space-y-4">
+            {error && <p className="text-sm text-destructive text-center bg-destructive/10 rounded-lg py-2">{error}</p>}
+            <div>
+              <Label className="text-xs text-muted-foreground">Verification Code</Label>
+              <Input value={otp} onChange={(e) => setOtp(e.target.value)} className="bg-secondary/50 border-border/50 h-11 mt-1 text-center text-lg tracking-widest" required />
+            </div>
+            <Button type="submit" disabled={loading} className="w-full h-11 font-semibold">{loading ? "Verifying…" : "Verify"}</Button>
+            <p className="text-xs text-muted-foreground text-center">Didn't get a code? <button type="button" onClick={handleResend} className="text-primary hover:underline">Resend</button></p>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}

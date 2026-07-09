@@ -1,0 +1,53 @@
+{
+  "name": "Workout",
+  "type": "object",
+  "properties": {
+    "exercise_name": {
+      "type": "string",
+      "description": "Name of the exercise"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "cardio",
+        "strength",
+        "flexibility",
+        "balance",
+        "hiit",
+        "sports",
+        "other"
+      ],
+      "description": "Workout category"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Duration in minutes"
+    },
+    "intensity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "moderate",
+        "high",
+        "extreme"
+      ],
+      "description": "Workout intensity level"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes"
+    },
+    "workout_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the workout"
+    }
+  },
+  "required": [
+    "exercise_name",
+    "category",
+    "duration_minutes",
+    "intensity",
+    "workout_date"
+  ]
+}
